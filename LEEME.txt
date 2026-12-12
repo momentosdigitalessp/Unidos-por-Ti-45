@@ -1,0 +1,20 @@
+UNIDOS POR TI · V23 — Momentos Digitales SP
+
+PUBLICACIÓN EN GITHUB PAGES
+1. En tu cuenta momentosdigitalessp crea un repositorio público llamado exactamente Unidos-por-Ti-45.
+2. Descomprime el ZIP y sube TODO el contenido de la carpeta Unidos-por-Ti-45-V23 al nivel raíz del repositorio. Incluye assets/ con sus subcarpetas, index.html, styles.css, app.js, config.js, album.js y .nojekyll (opcional).
+3. Settings > Pages > Build and deployment > Deploy from a branch > main > / (root) > Save.
+4. Cuando GitHub Pages confirme el despliegue, abre: https://momentosdigitalessp.github.io/Unidos-por-Ti-45/
+5. Envía ese enlace por WhatsApp para comprobar la vista previa. WhatsApp controla la caché y el momento en que muestra la imagen.
+
+La URL está configurada en config.js y las etiquetas OG de index.html. Si cambias el nombre del repositorio o la cuenta, actualiza la URL en ambos archivos.
+
+WhatsApp: abre el selector para enviar texto y enlace. Si no aparece Mi estado, copia el enlace del mensaje y pégalo manualmente en un estado de texto.
+Instagram: el botón copia el enlace si el navegador lo permite, ofrece la portada vertical y un acceso a Instagram. Crea la historia manualmente y añade el sticker Enlace. No se publica automáticamente.
+Portada para WhatsApp: assets/portada.jpg (1200 x 630).
+Portada vertical: assets/estado-whatsapp.jpg (1080 x 1920).
+
+PRUEBA LOCAL: abre index.html mediante Live Server. Los botones de compartir apuntan a la URL pública prevista; no funcionará hasta publicar el repositorio.
+Contenido de demostración: fotografías ficticias y voces sintetizadas. Para clientes reales usa multimedia autorizada; cualquier visitante del enlace público puede acceder al contenido.
+
+V23: el botón discreto Momentos Digitales SP de la pantalla final abre https://www.instagram.com/momentosdigitalessp/ en otra pestaña. No modifica los botones de compartir.
