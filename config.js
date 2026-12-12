@@ -27,5 +27,5 @@ window.SORPRESA = {
   ],
   carta:'Hoy celebramos tus 45 años y la suerte de tenerte en nuestras vidas. Gracias por estar en los días buenos y también en los difíciles. Que este nuevo año te encuentre rodeada de amor, con mil razones para sonreír y con el corazón lleno de sueños. Nosotras estaremos aquí, siempre. Te queremos muchísimo.',
   secreto:'Nuestro deseo es seguir coleccionando recuerdos contigo. ¡La próxima aventura la elegimos juntas!',
-  compartir:'Miren la sorpresa tan linda que prepararon mis amigas para celebrar mis 45 años. Ábranla aquí:'
+  compartir:'✨ 💝 🎂 ✨'
 };
