@@ -14,10 +14,10 @@ window.SORPRESA = {
   musica: 'assets/musica/cumpleanos.mp3',
   fotoFinal: 'assets/fotos/recuerdo-4.jpg',
   amigas: [
-    {nombre:'Sofía', foto:'assets/fotos/sofia.jpg', video:'assets/videos/sofia.mp4', mensaje:'Vale, que la vida te devuelva toda la alegría que nos regalas. Gracias por tantas risas. ¡Feliz cumpleaños!'},
-    {nombre:'Camila', foto:'assets/fotos/camila.jpg', video:'assets/videos/camila.mp4', mensaje:'Amiga, deseo que este nuevo año esté lleno de aventuras, amor y sueños cumplidos. ¡Te quiero muchísimo!'},
-    {nombre:'Daniela', foto:'assets/fotos/daniela.jpg', video:'assets/videos/daniela.mp4', mensaje:'Aunque pasen los años y cambien los planes, siempre tendrás un lugar en mi corazón. ¡Feliz vuelta al sol!'},
-    {nombre:'Martina', foto:'assets/fotos/martina.jpg', video:'assets/videos/martina.mp4', mensaje:'Por más cafés, viajes, carcajadas y momentos juntas. Que nunca nos falten motivos para celebrar. ¡Feliz cumple, Vale!'}
+    {nombre:'Sofía', foto:'assets/fotos/sofia.jpg', video:'assets/videos/sofia.mp4?v=31', mensaje:'Vale, que la vida te devuelva toda la alegría que nos regalas. Gracias por tantas risas. ¡Feliz cumpleaños!'},
+    {nombre:'Camila', foto:'assets/fotos/camila.jpg', video:'assets/videos/camila.mp4?v=31', mensaje:'Amiga, deseo que este nuevo año esté lleno de aventuras, amor y sueños cumplidos. ¡Te quiero muchísimo!'},
+    {nombre:'Daniela', foto:'assets/fotos/daniela.jpg', video:'assets/videos/daniela.mp4?v=31', mensaje:'Aunque pasen los años y cambien los planes, siempre tendrás un lugar en mi corazón. ¡Feliz vuelta al sol!'},
+    {nombre:'Martina', foto:'assets/fotos/martina.jpg', video:'assets/videos/martina.mp4?v=31', mensaje:'Por más cafés, viajes, carcajadas y momentos juntas. Que nunca nos falten motivos para celebrar. ¡Feliz cumple, Vale!'}
   ],
   album: [
     {foto:'assets/fotos/recuerdo-1.jpg', frase:'Las risas que nunca se olvidan'},
