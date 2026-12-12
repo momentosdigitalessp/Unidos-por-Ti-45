@@ -13,6 +13,28 @@
 html:fullscreen,html:-webkit-full-screen{width:100%;height:100%;background:#180c15}
 html:fullscreen body,html:-webkit-full-screen body{height:100dvh}
 @media(min-width:800px) and (hover:hover) and (pointer:fine){html:fullscreen .experience,html:-webkit-full-screen .experience{width:min(1050px,94vw);height:min(900px,calc(100dvh - 36px));max-height:calc(100dvh - 36px)}}
+</style><style id="portrait-touch-v34">
+/* V34: independent face rotation for touch browsers; stable native button hit area. */
+@media (hover:none), (pointer:coarse), (max-width:799px){
+ .page[data-page="0"] .portrait-stage{animation-name:sp-mobile-mirror-float;perspective:none}
+ .portrait-stage .hero-portrait{perspective:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer;overflow:visible}
+ #heroFlip .portrait-turn,#heroFlip .portrait-turn *{pointer-events:none}
+ #heroFlip .portrait-turn{transform:none!important;-webkit-transform:none!important;transform-style:flat!important;-webkit-transform-style:flat!important;transition:none!important}
+ #heroFlip .portrait-front,#heroFlip .portrait-back{
+  transform-origin:50% 50%;-webkit-transform-origin:50% 50%;
+  backface-visibility:visible!important;-webkit-backface-visibility:visible!important;
+  transition:transform .76s cubic-bezier(.45,0,.55,1),opacity 0s linear .38s!important;
+ }
+ #heroFlip .portrait-front{transform:perspective(950px) rotateY(0deg)!important;opacity:1;z-index:2}
+ #heroFlip .portrait-back{transform:perspective(950px) rotateY(-180deg)!important;opacity:0;z-index:1}
+ #heroFlip[aria-pressed="true"] .portrait-front{transform:perspective(950px) rotateY(180deg)!important;opacity:0}
+ #heroFlip[aria-pressed="true"] .portrait-back{transform:perspective(950px) rotateY(0deg)!important;opacity:1}
+ @keyframes sp-mobile-mirror-float{0%,100%{transform:translateY(0) rotate(-.45deg)}50%{transform:translateY(-7px) rotate(.45deg)}}
+}
+@media(prefers-reduced-motion:reduce){
+ #heroFlip .portrait-front,#heroFlip .portrait-back{transition:none!important}
+ .page[data-page="0"] .portrait-stage{animation:none!important}
+}
 </style></head>
 <body><div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div><canvas id="celebration" aria-hidden="true"></canvas><div id="confetti" aria-hidden="true"></div>
 <main class="experience" aria-label="Sorpresa de cumpleaños"><header class="top">
@@ -70,5 +92,20 @@ document.addEventListener('DOMContentLoaded',function(){
  const notice=()=>{const msg='Tu navegador no permite pantalla completa aquí. En computadora puedes usar F11; en iPhone, abre Safari o añade la tarjeta a la pantalla de inicio.';if(typeof toast==='function')toast(msg);else window.alert(msg);};
  button.addEventListener('click',async()=>{try{if(current()){const exit=document.exitFullscreen||document.webkitExitFullscreen;if(!exit){notice();return;}await exit.call(document);}else{const enter=root.requestFullscreen||root.webkitRequestFullscreen;if(!enter){notice();return;}await enter.call(root);}sync();}catch(e){notice();}});
  document.addEventListener('fullscreenchange',sync);document.addEventListener('webkitfullscreenchange',sync);sync();
+});
+</script><script id="portrait-touch-handler-v34">
+document.addEventListener('DOMContentLoaded',function(){
+ const b=document.getElementById('heroFlip');
+ if(!b)return;
+ const flip=()=>{const back=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(back));b.setAttribute('aria-label',back?'Volver a la fotografía de Valeria':'Girar retrato de Valeria');};
+ let touch=null,lastTouch=-Infinity;
+ // Native click remains available for mouse, keyboard and assistive technology.
+ b.onclick=function(e){if(e.detail!==0&&performance.now()-lastTouch<650)return;flip();};
+ // A direct pointer tap avoids lost synthetic clicks on animated mobile elements.
+ if(window.PointerEvent){
+ b.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'||!e.isPrimary)return;touch={id:e.pointerId,x:e.clientX,y:e.clientY};try{b.setPointerCapture(e.pointerId);}catch(_){}});
+ b.addEventListener('pointercancel',function(){touch=null;});
+ b.addEventListener('pointerup',function(e){if(!touch||touch.id!==e.pointerId)return;const p=touch;touch=null;if(Math.hypot(e.clientX-p.x,e.clientY-p.y)>18)return;lastTouch=performance.now();flip();});
+ }
 });
 </script></body></html>
